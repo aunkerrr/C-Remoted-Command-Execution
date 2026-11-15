@@ -1,12 +1,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-/* Necessario per accept4() e SOCK_CLOEXEC: va definito prima di ogni #include */
+/* Required for accept4() and SOCK_CLOEXEC: must be defined before any #include */
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
 
-/* Librerie standard */
+/* Standard libraries */
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -15,34 +15,35 @@
 #include <ctype.h>
 #include <pthread.h>
 
-/* Chiamate di sistema Linux e POSIX */
+/* Linux and POSIX System Calls */
 #include <unistd.h>
 #include <signal.h>
-#include <pthread.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-/* Costanti di rete */
-#define PORT            8080
-#define DEFAULT_SERVER  "127.0.0.1"   /* il server ascolta solo in locale (vedi README) */
-#define LISTEN_BACKLOG  10
+/* Net constants */
+#define PORT 8080
+#define DEFAULT_SERVER "127.0.0.1" // the server only listens locally (see README)
+#define LISTEN_BACKLOG 10
 
-/* Limiti del server */
-#define MAX_CLIENTS      16   /* numero massimo di client serviti contemporaneamente */
-#define RECV_TIMEOUT_SEC 30   /* timeout di attesa del comando dal client */
-#define CMD_TIMEOUT_SEC  10   /* tempo massimo di esecuzione di un comando */
+/* Server limits */
+#define MAX_CLIENTS 16 // maximum number of clients served simultaneously
+#define RECV_TIMEOUT_SEC 30 // timeout waiting for command from client
+#define CMD_TIMEOUT_SEC 10 // maximum execution time of a command
 
-/* Dimensioni dei buffer */
-#define CLIENT_BUFFER_SIZE 1024    /* Dimensione massima del comando inviato dal client (compreso '\n') */
-#define CHUNK_BUFFER_SIZE  4096    /* Dimensione del blocco per la lettura dell'output da popen() e l'invio */
+/* Buffer Dimensions */
+#define CLIENT_BUFFER_SIZE 1024 // Maximum size of the command sent by the client (including '\n')
+#define CHUNK_BUFFER_SIZE 4096 // Block size for reading output from popen() and sending it
 
 /*
- * send_all: invia esattamente len byte, gestendo gli invii parziali e EINTR.
- * Ritorna 0 se ok, -1 in caso di errore.
- */
+* send_all: Send exactly len bytes. send() may send fewer than requested.
+* (network buffer full): The loop restarts where it left off. Retries if the
+* call is interrupted by a signal (EINTR). MSG_NOSIGNAL avoids SIGPIPE.
+* Returns 0 if successful, -1 if an error occurs (e.g., client disconnected, send timeout).
+*/
 static inline int send_all(int sockfd, const void *buf, size_t len)
 {
     const char *p = (const char *)buf;
@@ -62,9 +63,10 @@ static inline int send_all(int sockfd, const void *buf, size_t len)
 }
 
 /*
- * parse_port: converte una stringa in numero di porta (1-65535).
- * Ritorna la porta oppure -1 se la stringa non e' valida.
- */
+* parse_port: Converts a string to a port number. Use strtol() instead of atoi()
+* to catch errors: reject empty strings, strings with characters after the number
+* ("80a"), out-of-range strings, or overflow strings. Returns 1-65535 or -1.
+*/
 static inline int parse_port(const char *s)
 {
     char *end = NULL;
@@ -79,9 +81,10 @@ static inline int parse_port(const char *s)
 }
 
 /*
- * ErrorManagement: stampa il messaggio con perror(), chiude il descrittore (se valido)
- * ed esce. Da usare solo per errori fatali nel main (all'avvio): chiama exit(),
- * quindi NON va usata nei thread dei client, perche' ucciderebbe tutto il server.
+* ErrorManagement: Handling fatal errors. Prints the message followed by the
+* errno (perror) description, closes the descriptor if valid, and exits with
+* EXIT_FAILURE. Use only in main/startup: exit() in a client thread
+* would kill the entire server (that's why threads handle errors themselves).
  */
 static inline void ErrorManagement(const char *messaggio, int fd)
     __attribute__((noreturn));
@@ -93,4 +96,4 @@ static inline void ErrorManagement(const char *messaggio, int fd)
     exit(EXIT_FAILURE);
 }
 
-#endif /* COMMON_H */
+#endif

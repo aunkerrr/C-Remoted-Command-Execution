@@ -1,30 +1,40 @@
-MIT License
+Non-Commercial License
 
 Copyright (c) 2026 
 
 MYRONIUK NIKITA
-VALLEBUONA MATTEO
 KESHTEJA ELGISA
 DAIN MATTEO
 ZAHIR SAAD
 MATRANGA DANIELE
 MAZZOLI ANDREA
+VALLEBUONA MATTEO
 VRENNA MICHAEL
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to use, copy, modify,
+merge, publish and distribute the Software, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NON-COMMERCIAL USE ONLY. The Software may be used only for non-commercial purposes,
+   such as personal use, study, teaching, research and hobby projects. "Commercial use"
+   means any use primarily intended for, or directed towards, commercial advantage or
+   monetary compensation. In particular, you may NOT sell the Software or any work
+   derived from it, include it in a product or service that is sold or offered for a
+   fee, or use it in the course of a for-profit business, without the prior written
+   permission of the copyright holder.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. ATTRIBUTION. The above copyright notice and this license text must be included in
+   all copies or substantial portions of the Software, including modified versions.
+
+3. SAME TERMS. Any copy or modified version of the Software that you distribute must be
+   licensed under these same terms.
+
+4. TERMINATION. If you violate these conditions, your permission to use the Software
+   ends automatically.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
